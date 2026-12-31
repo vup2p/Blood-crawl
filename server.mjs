@@ -90,7 +90,7 @@ http.createServer({requestTimeout:10000, connectionsCheckingInterval:2000}, asyn
       return send(400,{error:'Expected spec object'})
     args.push('--spec',JSON.stringify(spec))
   }
-  if (active >= 3) return send(429,{error:'Busy, retry later'})
+  if (active >= 5) return send(429,{error:'Busy, retry later'})
   const controller = new AbortController()
   res.once('close',()=>controller.abort())
   active++

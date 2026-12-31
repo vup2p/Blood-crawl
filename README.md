@@ -121,7 +121,7 @@ Có thể đặt biến môi trường `WIKIPEDIA_USER_AGENT` trong container đ
 
 ## Giới hạn và xử lý lỗi
 
-Mỗi tiến trình Node.js xử lý tối đa **3 yêu cầu scrape đồng thời**. Yêu cầu vượt giới hạn bị từ chối ngay. Khi cấu hình timeout cho client hoặc proxy, hãy tính thêm thời gian lọc và khoảng đệm 1,5 giây để dừng trình duyệt.
+Mỗi tiến trình Node.js xử lý tối đa **5 yêu cầu scrape đồng thời**. Yêu cầu vượt giới hạn bị từ chối ngay. Khi cấu hình timeout cho client hoặc proxy, hãy tính thêm thời gian lọc và khoảng đệm 1,5 giây để dừng trình duyệt.
 
 Lỗi do API trả về có dạng `{"error":"Busy, retry later"}`. Mã HTTP mô tả kết quả xử lý của dịch vụ, không nhất thiết trùng với mã HTTP của trang đích.
 
@@ -134,7 +134,7 @@ Lỗi do API trả về có dạng `{"error":"Busy, retry later"}`. Mã HTTP mô
 | 413 | Body yêu cầu vượt 32 KiB. |
 | 415 | Cần gửi `Content-Type: application/json`. |
 | 422 | Bộ lọc không tìm thấy nội dung chính. Thử `clean: false` hoặc `extract`. |
-| 429 | Đã đủ 3 yêu cầu đồng thời. Giảm số lượt gọi song song và tăng dần thời gian chờ trước khi thử lại. |
+| 429 | Đã đủ 5 yêu cầu đồng thời. Giảm số lượt gọi song song và tăng dần thời gian chờ trước khi thử lại. |
 | 502 | Tải trang hoặc trích xuất thất bại, đầu ra tiến trình vượt 5 MiB hoặc phản hồi JSON sau khi escape thêm một lần vượt 5 MiB. |
 | 504 | Hết thời gian xử lý hoặc không tìm thấy phần tử cần chờ. |
 
