@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  ApiToken:
+    Type: String
+    NoEcho: true
+    AllowedPattern: '^[A-Za-z0-9._~-]{32,256}$'
+Resources:
+  BloodBrowser:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: .
+      Dockerfile: Dockerfile
+      DockerBuildTarget: lambda
+      DockerTag: lambda
+    Properties:
+      PackageType: Image
+      Architectures: [x86_64]
+      MemorySize: 2048
+      Timeout: 90
+      Environment:
+        Variables:
+          API_TOKEN: !Ref ApiToken
+      FunctionUrlConfig:
+        AuthType: AWS_IAM
+Outputs:
+  Endpoint:
+    Value: !GetAtt BloodBrowserUrl.FunctionUrl
